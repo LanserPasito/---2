@@ -1,0 +1,90 @@
+<div onclick="if(event.target.id==='login-modal')hideLoginModal()" id="login-modal"
+    class="hidden fixed inset-0 bg-slate-900/80 z-[9999] flex items-center justify-center backdrop-blur-sm animate-scale-in">
+    <div class="bg-white rounded-[40px] max-w-2xl w-full mx-4 p-10 md:p-14 shadow-2xl">
+        <h2 class="text-4xl font-black text-center mb-12 text-slate-900 tracking-tighter">Вход в систему</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <button onclick="selectRole('guest')"
+                class="p-8 rounded-[32px] bg-slate-50 hover:bg-emerald-50 border-2 border-transparent hover:border-emerald-200 transition-all flex flex-col items-center text-center group">
+                <div class="text-5xl mb-4 group-hover:scale-110 transition">👤</div>
+                <div class="font-black text-slate-800 uppercase text-xs tracking-widest">Гость</div>
+            </button>
+            <button onclick="selectRole('admin')"
+                class="p-8 rounded-[32px] bg-slate-50 hover:bg-amber-50 border-2 border-transparent hover:border-amber-200 transition-all flex flex-col items-center text-center group">
+                <div class="text-5xl mb-4 group-hover:scale-110 transition">🛡️</div>
+                <div class="font-black text-slate-800 uppercase text-xs tracking-widest">Админ</div>
+            </button>
+            <button onclick="selectRole('moderator')"
+                class="p-8 rounded-[32px] bg-slate-50 hover:bg-blue-50 border-2 border-transparent hover:border-blue-200 transition-all flex flex-col items-center text-center group">
+                <div class="text-5xl mb-4 group-hover:scale-110 transition">📋</div>
+                <div class="font-black text-slate-800 uppercase text-xs tracking-widest">Модер</div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="guest-form" onclick="if(event.target.id==='guest-form')hideAllForms()"
+    class="hidden fixed inset-0 bg-slate-900/80 z-[10000] flex items-center justify-center backdrop-blur-md">
+    <div class="bg-white rounded-[40px] p-10 max-w-md w-full shadow-2xl animate-bounce-in">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-black text-emerald-600 uppercase tracking-tight">Вход: Гость</h3>
+            <button onclick="hideAllForms()" class="text-slate-300 hover:text-slate-900 text-3xl">&times;</button>
+        </div>
+        <div class="space-y-4">
+            <input type="text" placeholder="Имя" value="Алексей Петров" class="w-full py-4 px-6 rounded-2xl border-2 border-slate-100 focus:border-emerald-500 outline-none transition">
+            <input type="tel" placeholder="Телефон" value="+7 999 777-88-99" class="w-full py-4 px-6 rounded-2xl border-2 border-slate-100 focus:border-emerald-500 outline-none transition">
+            <button onclick="fakeLoginComplete('guest')"
+                class="w-full py-5 bg-emerald-500 text-white font-black rounded-2xl shadow-lg shadow-emerald-200 hover:bg-emerald-600 transition">
+                Продолжить
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="admin-form" onclick="if(event.target.id==='admin-form')hideAllForms()"
+    class="hidden fixed inset-0 bg-slate-900/90 z-[10000] flex items-center justify-center backdrop-blur-md">
+    <div class="bg-white rounded-[40px] p-12 max-w-md w-full shadow-2xl border-b-8 border-amber-500 animate-bounce-in">
+        <h3 class="text-2xl font-black text-amber-600 mb-8 text-center uppercase">Admin Access</h3>
+        <div class="space-y-4">
+            <input type="text" value="admin@google.autopro" class="w-full py-4 px-6 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none font-bold text-slate-600">
+            <input type="password" value="senior2026" class="w-full py-4 px-6 rounded-2xl border-2 border-slate-100 focus:border-amber-500 outline-none font-bold text-slate-600">
+            <button onclick="fakeLoginComplete('admin')"
+                class="w-full py-5 bg-slate-900 text-white font-black rounded-2xl shadow-xl hover:bg-amber-600 transition tracking-widest">
+                LOG IN
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="vin-modal" onclick="if(event.target.id==='vin-modal')hideVINModal()"
+    class="hidden fixed inset-0 bg-slate-900/80 z-[11000] flex items-center justify-center backdrop-blur-sm">
+    <div class="bg-white rounded-[40px] p-12 max-w-lg w-full text-center shadow-2xl relative animate-scale-in">
+        <button onclick="hideVINModal()" class="absolute top-6 right-8 text-slate-300 hover:text-slate-900 text-4xl">&times;</button>
+        <div class="w-20 h-20 bg-orange-100 text-orange-500 rounded-3xl flex items-center justify-center text-4xl mx-auto mb-6">
+            <i class="fa-solid fa-car-side"></i>
+        </div>
+        <h2 class="text-3xl font-black mb-2 tracking-tighter">VIN Поиск</h2>
+        <p class="text-slate-400 mb-8 font-medium">Введите 17 знаков номера кузова</p>
+        <input id="vin-input" placeholder="JT2BD12A5T01..." maxlength="17"
+            class="w-full py-6 text-2xl text-center border-4 border-slate-100 rounded-[30px] focus:border-orange-500 focus:bg-orange-50 outline-none uppercase tracking-widest font-black transition-all">
+        <button onclick="fakeVINSearch()"
+            class="mt-8 w-full py-6 bg-orange-500 text-white font-black rounded-[30px] text-xl shadow-xl shadow-orange-200 active:scale-95 transition">
+            Найти запчасти
+        </button>
+        <div id="vin-result-area" class="mt-8"></div>
+    </div>
+</div>
+
+<div onclick="if(event.target.id==='global-search-modal')hideGlobalSearch()" id="global-search-modal"
+    class="hidden fixed inset-0 bg-slate-900/90 z-[11000] flex items-start justify-center pt-20 backdrop-blur-md">
+    <div class="bg-white w-full max-w-5xl mx-4 rounded-[40px] p-10 shadow-2xl animate-scale-in">
+        <div class="relative flex items-center border-b-4 border-slate-100 focus-within:border-orange-500 transition-colors pb-4">
+            <i class="fa-solid fa-magnifying-glass text-slate-300 text-3xl mr-6"></i>
+            <input id="global-search-input" onkeyup="if(event.keyCode===13) performGlobalSearch()"
+                placeholder="Поиск по названию или бренду..."
+                class="w-full text-4xl font-black outline-none bg-transparent placeholder:text-slate-200">
+            <button onclick="hideGlobalSearch()" class="text-slate-300 hover:text-slate-900 text-3xl ml-4">&times;</button>
+        </div>
+        <div id="global-search-results" class="mt-10 max-h-[60vh] overflow-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+    </div>
+</div>

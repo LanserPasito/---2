@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro — Магазин запчастей</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-bounce-in {
+            animation: bounceIn 0.4s ease-out forwards;
+        }
+
+        .product-card img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px #f97316;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="sticky top-0 z-[100] bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <div onclick="changePage('home')" class="flex items-center gap-2 cursor-pointer group">
+                <div
+                    class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg shadow-orange-200 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <span class="text-2xl font-black tracking-tighter uppercase">Auto<span
+                        class="text-orange-500">Pro</span></span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 font-bold text-slate-500" id="main-nav">
+                <button onclick="changePage('home')" class="hover:text-orange-500 transition">Главная</button>
+                <button onclick="changePage('catalog')" class="hover:text-orange-500 transition">Каталог</button>
+                <button onclick="changePage('brands')" class="hover:text-orange-500 transition">Бренды</button>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button onclick="handleAccountClick()"
+                    class="w-11 h-11 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-orange-500 transition-all">
+                    <i class="fa-regular fa-user-circle text-2xl"></i>
+                </button>
+
+                <button onclick="changePage('favorites')"
+                    class="w-11 h-11 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-red-500 transition-all relative">
+                    <i class="fa-regular fa-heart text-2xl"></i>
+                    <span id="fav-count-header"
+                        class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-white opacity-0 scale-50 transition-all">0</span>
+                </button>
+
+                <button onclick="changePage('cart')"
+                    class="w-11 h-11 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-orange-500 transition-all relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count-header"
+                        class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border-2 border-white opacity-0 scale-50 transition-all">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+
+        <section id="page-home" class="page space-y-12">
+            <div
+                class="bg-slate-900 rounded-[40px] p-12 text-white relative overflow-hidden min-h-[400px] flex items-center">
+                <div class="relative z-10 max-w-2xl">
+                    <h1 class="text-6xl font-black leading-none">Лучшие детали <br> для твоего <span
+                            class="text-orange-500 text-outline">авто</span></h1>
+                    <p class="mt-6 text-slate-400 text-lg">Более 30 оригинальных запчастей от мировых брендов с
+                        гарантией и быстрой доставкой.</p>
+                    <button onclick="changePage('catalog')"
+                        class="mt-10 px-8 py-4 bg-orange-500 rounded-2xl font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-500/20">Перейти
+                        в каталог</button>
+                </div>
+                <i class="fa-solid fa-car-side absolute -right-20 bottom-10 text-[300px] text-white/5 -rotate-12"></i>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-end mb-8">
+                    <h2 class="text-3xl font-black">Популярное сейчас</h2>
+                    <button onclick="changePage('catalog')" class="text-orange-500 font-bold hover:underline">Смотреть
+                        все →</button>
+                </div>
+                <div id="home-popular-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <section id="page-catalog" class="page hidden space-y-8">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                <h2 class="text-3xl font-black text-slate-800 tracking-tight">Каталог товаров</h2>
+                <div class="flex gap-2 bg-slate-50 p-1.5 rounded-2xl">
+                    <button onclick="renderCatalog()"
+                        class="px-6 py-2 bg-white shadow-sm rounded-xl font-bold text-sm">Все детали</button>
+                    <button onclick="renderFilteredCatalog('Bosch')"
+                        class="px-6 py-2 hover:bg-white transition rounded-xl font-bold text-sm text-slate-500 hover:text-slate-900">Bosch</button>
+                    <button onclick="renderFilteredCatalog('NGK')"
+                        class="px-6 py-2 hover:bg-white transition rounded-xl font-bold text-sm text-slate-500 hover:text-slate-900">NGK</button>
+                </div>
+            </div>
+            <div id="catalog-grid"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 tracking-tight"></div>
+        </section>
+        <section id="page-brands" class="page hidden py-20 px-6 max-w-7xl mx-auto">
+            <div class="mb-12">
+                <span class="text-orange-500 font-black uppercase tracking-widest text-[10px]">Производители</span>
+                <h2 class="text-5xl font-black text-slate-900 mt-2 tracking-tighter">Наши бренды</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div onclick="filterByBrand('BMW')"
+                    class="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all text-center group cursor-pointer">
+                    <div
+                        class="w-20 h-20 bg-slate-50 rounded-3xl mx-auto flex items-center justify-center mb-4 group-hover:bg-blue-50 transition-colors">
+                        <i class="fa-solid fa-car text-3xl text-slate-300 group-hover:text-blue-600"></i>
+                    </div>
+                    <h3 class="font-black text-slate-800 uppercase text-xl">BMW</h3>
+                </div>
+
+                <div onclick="filterByBrand('Toyota')"
+                    class="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all text-center group cursor-pointer">
+                    <div
+                        class="w-20 h-20 bg-slate-50 rounded-3xl mx-auto flex items-center justify-center mb-4 group-hover:bg-red-50 transition-colors">
+                        <i class="fa-solid fa-circle-nodes text-3xl text-slate-300 group-hover:text-red-600"></i>
+                    </div>
+                    <h3 class="font-black text-slate-800 uppercase text-xl">Toyota</h3>
+                </div>
+
+                <div onclick="filterByBrand('Mercedes')"
+                    class="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all text-center group cursor-pointer">
+                    <div
+                        class="w-20 h-20 bg-slate-50 rounded-3xl mx-auto flex items-center justify-center mb-4 group-hover:bg-slate-900 transition-colors">
+                        <i class="fa-solid fa-star text-3xl text-slate-300 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-black text-slate-800 uppercase text-xl">Mercedes</h3>
+                </div>
+
+                <div onclick="filterByBrand('Bosch')"
+                    class="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all text-center group cursor-pointer">
+                    <div
+                        class="w-20 h-20 bg-slate-50 rounded-3xl mx-auto flex items-center justify-center mb-4 group-hover:bg-orange-50 transition-colors">
+                        <i class="fa-solid fa-bolt text-3xl text-slate-300 group-hover:text-orange-500"></i>
+                    </div>
+                    <h3 class="font-black text-slate-800 uppercase text-xl">Bosch</h3>
+                </div>
+            </div>
+        </section>
+        <section id="page-favorites" class="page hidden">
+            <h2 class="text-3xl font-black mb-8 italic">Избранное</h2>
+            <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-slate-500">
+                Добавьте что-нибудь в избранное...</div>
+        </section>
+
+        <section id="page-cart" class="page hidden">
+            <h2 class="text-3xl font-black mb-8 italic uppercase tracking-tighter">Корзина</h2>
+            <div id="cart-container" class="bg-white rounded-3xl p-8 shadow-xl border border-slate-100">
+                <p class="text-slate-400">Ваша корзина пока пуста...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-400 font-medium">© 2026 AUTO PRO ENGINE. Учебный проект Web-разработчика.</p>
+        </div>
+    </footer>
+
+    <div id="login-modal"
+        class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
+        <div class="bg-white rounded-[40px] p-10 max-w-md w-full shadow-2xl animate-scale-in">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-black uppercase tracking-tight">Вход</h3>
+                <p class="text-slate-400 text-sm mt-2">admin (1234), manager (777) или guest (0000)</p>
+            </div>
+
+            <form id="auth-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 ml-4 mb-2">Логин</label>
+                    <input type="text" id="login-input" placeholder="Введите логин" required
+                        class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-orange-500 transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 ml-4 mb-2">Пароль</label>
+                    <input type="password" id="password-input" placeholder="••••" required
+                        class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-orange-500 transition">
+                </div>
+
+                <button type="submit"
+                    class="w-full py-5 bg-slate-900 text-white rounded-2xl font-black hover:bg-orange-500 transition shadow-lg shadow-orange-200 mt-4">
+                    Войти в систему
+                </button>
+            </form>
+
+            <button onclick="hideLoginModal()"
+                class="w-full mt-6 text-slate-400 font-bold hover:text-slate-600 transition">Отмена</button>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-8 right-8 z-[99999] flex flex-col gap-3"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

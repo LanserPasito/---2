@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPro — Личный кабинет</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f8fafc]">
+
+    <nav class="bg-white border-b border-slate-100 py-6 px-8 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white text-xs">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <span class="font-black text-slate-800 uppercase tracking-tighter">Мой <span class="text-orange-500">Профиль</span></span>
+        </div>
+        <div class="flex gap-4">
+            <a href="index.html" class="text-sm font-bold text-slate-400 hover:text-slate-900 transition">На главную</a>
+            <button onclick="logout()" class="text-sm font-bold text-red-400 hover:text-red-600">Выйти</button>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto py-12 px-6">
+        <div class="mb-12">
+            <h1 class="text-4xl font-black text-slate-900" id="welcome-name">Привет, Гость!</h1>
+            <p class="text-slate-400 font-medium mt-2">Здесь ты можешь отслеживать свои покупки</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="space-y-6">
+                <h3 class="text-xl font-black text-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-box-open text-orange-500"></i> Мои заказы
+                </h3>
+                <div id="user-orders-list" class="space-y-4">
+                    </div>
+            </div>
+
+            <div class="space-y-6">
+                <h3 class="text-xl font-black text-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-heart text-red-500"></i> Избранное
+                </h3>
+                <div id="user-fav-list" class="bg-white p-6 rounded-[32px] border border-slate-100 shadow-sm space-y-4">
+                    </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user) window.location.href = 'index.html';
+
+        document.getElementById('welcome-name').innerText = `Привет, ${user.name}!`;
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        function renderProfileData() {
+            const allOrders = JSON.parse(localStorage.getItem('autopro_orders')) || [];
+            const favs = JSON.parse(localStorage.getItem('autopro_favorites')) || [];
+            
+            // Фильтруем заказы только этого пользователя
+            const myOrders = allOrders.filter(o => o.customer === user.name).reverse();
+
+            // Рендер заказов
+            const ordersCont = document.getElementById('user-orders-list');
+            if (myOrders.length === 0) {
+                ordersCont.innerHTML = `<p class="text-slate-300 italic font-medium">У вас пока нет заказов</p>`;
+            } else {
+                ordersCont.innerHTML = myOrders.map(o => `
+                    <div class="bg-white p-6 rounded-[32px] border border-slate-100 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[10px] font-black uppercase text-slate-400">Заказ #${o.id}</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase 
+                                ${o.status === 'Завершен' ? 'bg-green-100 text-green-600' : 'bg-orange-100 text-orange-600'}">
+                                ${o.status}
+                            </span>
+                        </div>
+                        <p class="font-black text-slate-800">${o.total.toLocaleString()} ₽</p>
+                        <p class="text-[10px] text-slate-400 mt-1">${o.date}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Рендер избранного
+            const favCont = document.getElementById('user-fav-list');
+            if (favs.length === 0) {
+                favCont.innerHTML = `<p class="text-slate-300 italic text-sm">Список пуст</p>`;
+            } else {
+                favCont.innerHTML = favs.slice(0, 5).map(f => `
+                    <div class="flex items-center gap-4">
+                        <img src="${f.image}" class="w-10 h-10 rounded-lg object-cover">
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-slate-700 leading-tight">${f.name}</p>
+                            <p class="text-xs font-black text-orange-500">${f.price.toLocaleString()} ₽</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        window.onload = renderProfileData;
+    </script>
+</body>
+</html>
